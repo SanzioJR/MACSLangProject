@@ -264,12 +264,11 @@ switch (operator) {
     case MINUS:
     case MULTIPLY:
     case DIVIDE:
-    case MOD:  // Adicionado aqui
+    case MOD:
         if (leftType == Type.INT && rightType == Type.INT) {
             return Type.INT;
         } else if ((leftType == Type.INT || leftType == Type.FLOAT) && 
                    (rightType == Type.INT || rightType == Type.FLOAT)) {
-            // Para MOD, restringimos apenas a inteiros
             if (operator == TokenType.MOD && (leftType == Type.FLOAT || rightType == Type.FLOAT)) {
                 throw new SemanticException(
                     "Operador % só pode ser aplicado a inteiros",
@@ -429,8 +428,6 @@ public Type visitFuncCallExpr(FuncCallExpr expr) {
     }
     
     // Verificar argumentos
-    // Nota: Em uma implementação completa, verificaríamos o número e tipo dos argumentos
-    // com base na definição da função
     
     for (Expression arg : expr.getArguments()) {
         arg.accept(this);

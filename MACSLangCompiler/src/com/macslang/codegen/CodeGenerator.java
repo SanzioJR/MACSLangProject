@@ -33,8 +33,6 @@ public void generate(Program program) {
     program.accept(this);
 }
 
-// Resto da implementação do CodeGenerator...
-// (mantendo o mesmo código, apenas corrigindo os tipos genéricos e removendo imports não utilizados)
 
 private void addLibraryFunctions() {
     // Implementação...
@@ -47,7 +45,6 @@ public Void visitProgram(Program program) {
 }
 
 // Implementação dos métodos de visita para cada tipo de nó da AST
-// Aqui você implementaria a geração de código para cada construção da linguagem
 
 // Por exemplo, para uma declaração de variável:
 @Override

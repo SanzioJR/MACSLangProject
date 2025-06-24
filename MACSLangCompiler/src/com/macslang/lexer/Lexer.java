@@ -65,7 +65,7 @@ switch (c) {
     case ';': addToken(TokenType.SEMICOLON); break;
     case ':': addToken(TokenType.COLON); break;
     case '*': addToken(TokenType.MULTIPLY); break;
-    case '%': addToken(TokenType.MOD); break;  // Adicionado aqui
+    case '%': addToken(TokenType.MOD); break;
     
     // Operadores que podem ser compostos
     case '!': addToken(match('=') ? TokenType.NOT_EQUALS : TokenType.NOT); break;
